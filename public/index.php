@@ -8,7 +8,25 @@
 </head>
 <body>
     <main>
-        <img id="profileImage" src="/assets/images/profile-dark.png" alt="Photo de profil">
+        <div class="solar-system">
+    <img id="profileImage" class="star" src="/assets/images/profile-dark.png" alt="Photo de profil">
+
+    <div class="orbit orbit-skills">
+        <img class="planet" src="/assets/images/Skills.png" alt="Skills">
+    </div>
+
+    <div class="orbit orbit-projects">
+        <img class="planet" src="/assets/images/Projets.png" alt="Projets">
+    </div>
+
+    <div class="orbit orbit-experience">
+        <img class="planet" src="/assets/images/Expérience.png" alt="Expérience">
+    </div>
+
+    <div class="orbit orbit-contacts">
+        <img class="planet" src="/assets/images/Contacts.png" alt="Contacts">
+    </div>
+</div>
 
         <h1>StarAlive</h1>
         <p>Portfolio personnel</p>
