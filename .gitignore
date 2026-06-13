@@ -1,0 +1,22 @@
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Mac
+.DS_Store
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+
+# Composer (si tu l'utilises plus tard)
+vendor/
+
+# Node.js (si tu l'utilises plus tard)
+node_modules/
