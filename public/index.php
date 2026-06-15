@@ -7,31 +7,32 @@
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+    <video id="background-video" autoplay muted loop playsinline>
+        <source src="/assets/videos/Background_video.mp4" type="video/mp4">
+    </video>
     <main>
         <div class="solar-system">
-    <img id="profileImage" class="star" src="/assets/images/profile-dark.png" alt="Photo de profil">
+            <img id="profileImage" class="star" draggable="false" src="/assets/images/profile-dark.png" alt="Photo de profil">
 
-    <div class="orbit orbit-skills">
-        <img class="planet" src="/assets/images/Skills.png" alt="Skills">
-    </div>
+            <img class="planet planet-skills" draggable="false" src="/assets/images/Skills.png" alt="Skills">
+            <img class="planet planet-projects" draggable="false" src="/assets/images/Projets.png" alt="Projets">
+            <img class="planet planet-experience" draggable="false" src="/assets/images/Expérience.png" alt="Expérience">
+            <img class="planet planet-contacts" draggable="false" src="/assets/images/Contacts.png" alt="Contacts">
+        </div>
 
-    <div class="orbit orbit-projects">
-        <img class="planet" src="/assets/images/Projets.png" alt="Projets">
-    </div>
+        <header class="topbar">
 
-    <div class="orbit orbit-experience">
-        <img class="planet" src="/assets/images/Expérience.png" alt="Expérience">
-    </div>
+            <div class="brand">
+                <h1>StarAlive</h1>
+                <p>Portfolio personnel</p>
+            </div>
 
-    <div class="orbit orbit-contacts">
-        <img class="planet" src="/assets/images/Contacts.png" alt="Contacts">
-    </div>
-</div>
+            <div class="controls">
+                <button id="themeToggle"></button>
+                <button id="videoToggle"></button>
+            </div>
 
-        <h1>StarAlive</h1>
-        <p>Portfolio personnel</p>
-
-        <button id="themeToggle">Passer en thème clair</button>
+        </header>
     </main>
 
     <script src="/assets/js/theme.js"></script>
