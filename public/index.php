@@ -12,15 +12,43 @@
     </video>
     <main>
         <div class="solar-system">
-            <img id="profileImage" class="star" draggable="false" src="/assets/images/profile-dark.png" alt="Photo de profil">
+            <img id="profileImage" class="star" draggable="false"
+                src="/assets/images/profile-dark.png"
+                alt="Photo de profil"
+                data-label="Cliquer pour voir le profil">
 
-            <img class="planet planet-skills" draggable="false" src="/assets/images/Skills.png" alt="Skills">
-            <img class="planet planet-projects" draggable="false" src="/assets/images/Projets.png" alt="Projets">
-            <img class="planet planet-experience" draggable="false" src="/assets/images/Expérience.png" alt="Expérience">
-            <img class="planet planet-contacts" draggable="false" src="/assets/images/Contacts.png" alt="Contacts">
+           <img class="planet planet-skills" draggable="false"
+                src="/assets/images/Skills.png"
+                alt="Skills"
+                data-label="Compétences"
+                data-scene-planet="/assets/images/planet_skill.png">
+
+            <img class="planet planet-projects" draggable="false"
+                src="/assets/images/Projets.png"
+                alt="Projets"
+                data-label="Projets"
+                data-scene-planet="/assets/images/planet_projet.png">
+
+            <img class="planet planet-experience" draggable="false"
+                src="/assets/images/Expérience.png"
+                alt="Expérience"
+                data-label="Expériences"
+                data-scene-planet="/assets/images/planet_experience.png">
+
+            <img class="planet planet-contacts" draggable="false"
+                src="/assets/images/Contacts.png"
+                alt="Contacts"
+                data-label="Contacts"
+                data-scene-planet="/assets/images/planet_contact.png">
         </div>
-
-        <header class="topbar">
+    </main>
+    <img
+        id="miniStar"
+        src="/assets/images/profile-dark.png"
+        alt="Retour accueil"
+        class="mini-star"
+        data-label="Retourner voir la galaxie">
+    <header class="topbar">
 
             <div class="brand">
                 <h1>StarAlive</h1>
@@ -33,8 +61,15 @@
             </div>
 
         </header>
-    </main>
+    <div id="planetScene" class="planet-scene">
+        <img src="/assets/images/Milky_way.png" alt="" class="transition-space-bg">
 
+        <img
+            id="scenePlanet"
+            src="/assets/images/planet_experience.png"
+            alt=""
+            class="scene-planet">
+    </div>
     <script src="/assets/js/theme.js"></script>
 </body>
 </html>
