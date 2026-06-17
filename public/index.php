@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <title>Portfolio</title>
     <link rel="icon" href="/assets/images/favicon.ico">
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/background.css">
+    <link rel="stylesheet" href="assets/css/topbar.css">
+    <link rel="stylesheet" href="assets/css/solar-system.css">
+    <link rel="stylesheet" href="assets/css/planet-scene.css">
+    <link rel="stylesheet" href="assets/css/tooltip.css">
 </head>
 <body>
     <video id="background-video" autoplay muted loop playsinline>
@@ -71,5 +77,9 @@
             class="scene-planet">
     </div>
     <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/background-toggle.js"></script>
+    <script src="/assets/js/tooltip.js"></script>
+    <script src="/assets/js/solar-system.js"></script>
+    <script src="/assets/js/planet-scene.js"></script>
 </body>
 </html>

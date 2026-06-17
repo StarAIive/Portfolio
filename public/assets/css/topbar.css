@@ -1,0 +1,45 @@
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 30px;
+
+    background: rgba(0, 0, 0, 0.4);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 1000;
+}
+
+.brand h1 {
+    margin: 0;
+    color: white;
+    font-size: 2rem;
+}
+
+.brand p {
+    margin: 0;
+    color: white;
+    opacity: 0.8;
+}
+
+.controls {
+    position: relative;
+    right: 40px;
+}
+
+.controls button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
