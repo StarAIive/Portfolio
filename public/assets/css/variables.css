@@ -1,0 +1,9 @@
+:root {
+    --bg: #050816;
+    --text: #ffffff;
+}
+
+html[data-theme="light"] {
+    --bg: #f5f7ff;
+    --text: #111827;
+}

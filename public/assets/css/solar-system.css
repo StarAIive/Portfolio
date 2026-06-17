@@ -1,0 +1,72 @@
+.solar-system {
+    position: relative;
+    width: 520px;
+    height: 360px;
+    margin: 180px auto 0 auto;
+    cursor: grab;
+}
+
+.solar-system:active {
+    cursor: grabbing;
+}
+
+.star {
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 10;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.star:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.planet {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    user-select: none;
+    -webkit-user-drag: none;
+    cursor: pointer;
+}
+
+.planet-skills { animation-delay: 0s; }
+.planet-projects { animation-delay: -2.5s; }
+.planet-experience { animation-delay: -5s; }
+.planet-contacts { animation-delay: -7.5s; }
+
+@keyframes orbit3d {
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotateX(68deg)
+            rotateZ(0deg)
+            translateX(240px)
+            rotateZ(0deg)
+            scale(1);
+        z-index: 20;
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotateX(68deg)
+            rotateZ(360deg)
+            translateX(240px)
+            rotateZ(-360deg)
+            scale(1);
+        z-index: 20;
+    }
+}
