@@ -90,3 +90,69 @@ html[data-theme="light"] .transition-space-bg {
         transform: translate(-50%, -50%) rotate(360deg);
     }
 }
+
+.project-planet {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 40vh;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(100%);
+    transition: opacity 0.8s ease, transform 1.2s ease;
+    z-index: 3;
+}
+
+.project-planet.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-layer {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: auto 100%;
+}
+
+.project-layer-back {
+    top: 15%;
+    height: 92%;
+    background-image: url("/assets/images/planet_projet_arriere.png");
+    animation: project-scroll-back 55s linear infinite;
+    opacity: 1;
+}
+
+.project-layer-front {
+    top: 50%;
+    height: 92%;
+    background-image: url("/assets/images/planet_projet_avant.png");
+    animation: project-scroll-front 32s linear infinite;
+}
+
+@keyframes project-scroll-back {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes project-scroll-front {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.scene-planet.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
