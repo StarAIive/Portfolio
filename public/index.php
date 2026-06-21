@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="assets/css/topbar.css">
     <link rel="stylesheet" href="assets/css/solar-system.css">
     <link rel="stylesheet" href="assets/css/planet-scene.css">
+    <link rel="stylesheet" href="assets/css/holo-screen.css">
     <link rel="stylesheet" href="assets/css/tooltip.css">
 </head>
 <body>
@@ -33,7 +34,7 @@
                 src="/assets/images/Projets.png"
                 alt="Projets"
                 data-label="Projets"
-                data-scene-planet="/assets/images/planet_projet.png">
+                data-scene-type="projects">
 
             <img class="planet planet-experience" draggable="false"
                 src="/assets/images/Expérience.png"
@@ -62,19 +63,39 @@
             </div>
 
             <div class="controls">
-                <button id="themeToggle"></button>
-                <button id="videoToggle"></button>
+                <button id="themeToggle" class="switch-button" type="button">
+                    <img id="themeToggleIcon" src="/assets/images/light_icon.png" alt="Changer le thème">
+                </button>
+
+                <button id="videoToggle" class="switch-button" type="button">
+                    <img id="videoToggleIcon" src="/assets/images/stars_icon.png" alt="Afficher ou cacher les étoiles">
+                </button>
             </div>
 
         </header>
     <div id="planetScene" class="planet-scene">
         <img src="/assets/images/Milky_way.png" alt="" class="transition-space-bg">
+        <section class="holo-screen" id="holoScreen">
+        <div class="holo-line"></div>
 
+        <div class="holo-panel">
+            <h2>MESSAGE FROM EARTH</h2>
+            <p>
+                > Transmission établie...<br>
+                > Chargement des données...<br>
+                > Bienvenue dans la section sélectionnée.
+            </p>
+        </div>
+    </section>
         <img
             id="scenePlanet"
             src="/assets/images/planet_experience.png"
             alt=""
             class="scene-planet">
+        <div id="projectPlanet" class="project-planet">
+            <div class="project-layer project-layer-back"></div>
+            <div class="project-layer project-layer-front"></div>
+        </div>
     </div>
     <script src="/assets/js/theme.js"></script>
     <script src="/assets/js/background-toggle.js"></script>

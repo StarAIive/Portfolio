@@ -1,0 +1,29 @@
+{
+  "bootMessage": "SIGNAL DÉTECTÉ",  
+  "projects": [
+    {
+      "title": "EasySave",
+      "date": "2026",
+      "subtitle": "Logiciel de sauvegarde C# / .NET",
+      "description": "Développement d’un logiciel de sauvegarde avec architecture MVVM, logs JSON/XML, gestion d’état temps réel et interface console puis graphique.",
+      "tags": ["C#", ".NET", "MVVM", "UML"]
+    },
+    {
+      "title": "Portfolio spatial",
+      "date": "2026",
+      "subtitle": "Site personnel immersif",
+      "description": "Création d’un portfolio interactif avec système solaire, transitions de planètes, thème clair/sombre et interface holographique.",
+      "tags": ["HTML", "CSS", "JavaScript", "PHP"]
+    }
+  ],
+
+  "experience": [
+    {
+      "title": "Stage cybersécurité",
+      "date": "2025",
+      "subtitle": "Audit applicatif SaaS",
+      "description": "Analyse de sécurité d’une plateforme web, tests OWASP, utilisation de ZAP et rédaction d’un rapport de risques.",
+      "tags": ["OWASP", "ZAP", "Sécurité web"]
+    }
+  ]
+}

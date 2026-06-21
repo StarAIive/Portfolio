@@ -1,6 +1,10 @@
 const html = document.documentElement;
 const button = document.getElementById("themeToggle");
+const themeToggleIcon = document.getElementById("themeToggleIcon");
 const profileImage = document.getElementById("profileImage");
+
+const initialIsDark = html.dataset.theme === "dark";
+button.classList.toggle("active", initialIsDark);
 
 button.addEventListener("click", () => {
     const isDark = html.dataset.theme === "dark";
@@ -18,5 +22,9 @@ button.addEventListener("click", () => {
         miniStar.src = newProfileSrc;
     }
 
-    button.textContent = "";
+    themeToggleIcon.src = isDark
+        ? "/assets/images/dark_icon.png"
+        : "/assets/images/light_icon.png";
+
+    button.classList.toggle("active", !isDark);
 });
