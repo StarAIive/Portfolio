@@ -4,8 +4,8 @@
     left: 50%;
     transform: translateX(-50%);
 
-    width: 520px;
-    height: 260px;
+    width: 700px;
+    height: 420px;
 
     z-index: 5;
     pointer-events: none;
@@ -15,6 +15,7 @@
 
 .holo-screen.visible {
     opacity: 1;
+    pointer-events: auto;
 }
 
 .holo-line {
@@ -40,25 +41,24 @@
 .holo-panel {
     position: absolute;
     inset: 0;
-
-    padding: 28px;
-
-    color: #bfffff;
+    padding: 30px;
+    color: #d8fbff;
     font-family: Consolas, monospace;
-
-    border: 2px solid rgba(125, 249, 255, 0.85);
-    background: rgba(0, 20, 35, 0.42);
-
+    border: 2px solid rgba(125, 249, 255, 0.95);
+    background: linear-gradient(
+        180deg,
+        rgba(0, 12, 35, 0.88),
+        rgba(0, 35, 55, 0.72)
+    );
     box-shadow:
-        0 0 15px rgba(125, 249, 255, 0.8),
-        inset 0 0 25px rgba(125, 249, 255, 0.25);
-
+        0 0 18px rgba(125, 249, 255, 0.95),
+        inset 0 0 35px rgba(125, 249, 255, 0.22);
     backdrop-filter: blur(6px);
-
     opacity: 0;
     transform: scaleY(0);
     transform-origin: center;
     overflow: hidden;
+    pointer-events: none;
 }
 
 .holo-screen.visible .holo-panel {
@@ -104,16 +104,20 @@
 }
 
 .holo-panel h2 {
-    margin: 0 0 18px;
+    margin: 0 0 22px;
     color: #ffffff;
-    text-shadow: 0 0 12px #7df9ff;
-    letter-spacing: 2px;
+    text-shadow:
+        0 0 8px #7df9ff,
+        0 0 18px #7df9ff;
+    letter-spacing: 3px;
+    font-size: 1.6rem;
 }
 
 .holo-panel p {
     margin: 0;
-    line-height: 1.7;
-    font-size: 1rem;
+    line-height: 1.75;
+    font-size: 0.95rem;
+    text-shadow: 0 0 6px rgba(125, 249, 255, 0.7);
 }
 
 .holo-screen.closing .holo-panel {
@@ -142,6 +146,94 @@
 
 .fade-in-text {
     animation: fadeInText 0.4s ease forwards;
+}
+
+.holo-content {
+    height: calc(100% - 75px);
+    pointer-events: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 18px;
+}
+
+.holo-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.holo-content::-webkit-scrollbar-track {
+    background: rgba(0, 20, 35, 0.8);
+    border-radius: 10px;
+}
+
+.holo-content::-webkit-scrollbar-thumb {
+    background: #7df9ff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #7df9ff;
+}
+
+.holo-content {
+    scrollbar-width: thin;
+    scrollbar-color: #7df9ff rgba(0, 20, 35, 0.8);
+}
+
+.slide-out-left{
+    animation: slideOutLeft 0.5s forwards;
+}
+
+.slide-in-right{
+    animation: slideInRight 0.5s forwards;
+}
+
+.slide-out-right{
+    animation: slideOutRight 0.5s forwards;
+}
+
+.slide-in-left{
+    animation: slideInLeft 0.5s forwards;
+}
+
+@keyframes slideOutLeft{
+    from{
+        opacity:1;
+        transform:translateX(0);
+    }
+    to{
+        opacity:0;
+        transform:translateX(-100px);
+    }
+}
+
+@keyframes slideInRight{
+    from{
+        opacity:0;
+        transform:translateX(100px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes slideOutRight{
+    from{
+        opacity:1;
+        transform:translateX(0);
+    }
+    to{
+        opacity:0;
+        transform:translateX(100px);
+    }
+}
+
+@keyframes slideInLeft{
+    from{
+        opacity:0;
+        transform:translateX(-100px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
 }
 
 @keyframes fadeInText {
