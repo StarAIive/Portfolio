@@ -11,7 +11,10 @@
     <link rel="stylesheet" href="assets/css/solar-system.css">
     <link rel="stylesheet" href="assets/css/planet-scene.css">
     <link rel="stylesheet" href="assets/css/holo-screen.css">
+    <link rel="stylesheet" href="assets/css/navigation.css">
     <link rel="stylesheet" href="assets/css/tooltip.css">
+    <link rel="stylesheet" href="assets/css/contact-form.css">
+    <link rel="stylesheet" href="assets/css/skills.css">
 </head>
 <body>
     <video id="background-video" autoplay muted loop playsinline>
@@ -28,6 +31,7 @@
                 src="/assets/images/Skills.png"
                 alt="Skills"
                 data-label="Compétences"
+                data-scene-type="skills"
                 data-scene-planet="/assets/images/planet_skill.png">
 
             <img class="planet planet-projects" draggable="false"
@@ -40,12 +44,14 @@
                 src="/assets/images/Expérience.png"
                 alt="Expérience"
                 data-label="Expériences"
+                data-scene-type="experience"
                 data-scene-planet="/assets/images/planet_experience.png">
 
             <img class="planet planet-contacts" draggable="false"
                 src="/assets/images/Contacts.png"
                 alt="Contacts"
                 data-label="Contacts"
+                data-scene-type="contacts"
                 data-scene-planet="/assets/images/planet_contact.png">
         </div>
     </main>
@@ -76,15 +82,20 @@
     <div id="planetScene" class="planet-scene">
         <img src="/assets/images/Milky_way.png" alt="" class="transition-space-bg">
         <section class="holo-screen" id="holoScreen">
+        
         <div class="holo-line"></div>
+        <button id="prevProject" class="arrow left-arrow">
+            ◀
+        </button>
 
+        <button id="nextProject" class="arrow right-arrow">
+            ▶
+        </button>
         <div class="holo-panel">
-            <h2>MESSAGE FROM EARTH</h2>
-            <p>
-                > Transmission établie...<br>
-                > Chargement des données...<br>
-                > Bienvenue dans la section sélectionnée.
-            </p>
+            <h2></h2>
+            <div class="holo-content">
+                <p></p>
+            </div>
         </div>
     </section>
         <img

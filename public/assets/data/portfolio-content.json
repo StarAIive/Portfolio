@@ -2,28 +2,172 @@
   "bootMessage": "SIGNAL DÉTECTÉ",  
   "projects": [
     {
-      "title": "EasySave",
-      "date": "2026",
-      "subtitle": "Logiciel de sauvegarde C# / .NET",
-      "description": "Développement d’un logiciel de sauvegarde avec architecture MVVM, logs JSON/XML, gestion d’état temps réel et interface console puis graphique.",
-      "tags": ["C#", ".NET", "MVVM", "UML"]
+        "title": "EasySave",
+        "date": "2026",
+        "subtitle": "Logiciel de sauvegarde C# / .NET",
+        "description": "EasySave est un logiciel de sauvegarde développé en C# avec .NET 8 dans le cadre d’un projet de Génie Logiciel au CESI. Réalisé en équipe de quatre personnes, j’ai participé à sa conception ainsi qu’à son développement, en contribuant aux choix d’architecture et à l’implémentation de plusieurs fonctionnalités.<br><br>Le logiciel permet de créer et d’exécuter des sauvegardes complètes ou différentielles à partir d’une interface console puis d’une interface graphique WPF basée sur l’architecture MVVM. Il intègre notamment des logs JSON/XML, un fichier d’état en temps réel, une gestion bilingue français/anglais et un système de chiffrement via CryptoSoft.<br><br>L’architecture est organisée autour de plusieurs modules : EasySave.Core pour la logique métier, EasySave.ViewModel pour la présentation, EasySave.WPF pour l’interface graphique et EasyLog.dll pour le système de journalisation. Cette séparation permet de rendre le projet plus maintenable, évolutif et testable.<br><br>Les versions avancées ajoutent la gestion des sauvegardes parallèles, les commandes Play/Pause/Stop, la supervision des logs et la gestion des priorités de fichiers. Le projet contient également des tests unitaires et utilise GitFlow pour l’organisation du développement.<br><br><a href='https://github.com/sorooty/Easy_Save' target='_blank'>GitHub du projet</a>",
+        "tags": ["C#", ".NET", "WPF", "MVVM", "JSON", "XML"]
     },
     {
-      "title": "Portfolio spatial",
+      "title": "Portfolio",
       "date": "2026",
-      "subtitle": "Site personnel immersif",
-      "description": "Création d’un portfolio interactif avec système solaire, transitions de planètes, thème clair/sombre et interface holographique.",
+      "subtitle": "Site web personnel",
+      "description": "Actuellement, ce que vous êtes en train de voir est lui-même l'un de mes projets personnels. Son objectif est de me présenter de manière interactive tout en mettant en avant mes expériences, mes compétences, mes réalisations et mettant au défi ma crétivité. J'ai conçu et développé ce portfolio afin d'expérimenter différentes technologies web et de créer une interface originale inspirée de l'univers spatial.<br><br> Ce projet me permet également de mettre en pratique mes connaissances en développement front-end, en conception d'interfaces et en animation web, tout en disposant d'une plateforme évolutive que je peux enrichir au fil de mon parcours.<br><br>Ce projet a pour objectif de mettre en valeur mon profil et, je l'espère, d'étendre sa visibilité auprès des entreprises. Ils'agit d'une vitrine de mon parcours, de mes compétences et des différents projets auxquels j'ai participé mais également de mon univers.<br><br>Le site web utilise les langages de programmation PHP pour la gestion des pages et JavaScript pour les interactions et animations dynamiques. La mise en forme et l'apparence visuelle sont assurées par CSS, tandis que le format JSON est utilisé pour stocker et organiser certaines données de manière structurée.",
       "tags": ["HTML", "CSS", "JavaScript", "PHP"]
+    },
+    {
+      "title": "Projet Big Data CHU",
+      "date": "2026",
+      "subtitle": "Base de données et analyse des données",
+      "description": "Ce projet, mené en équipe de cinq personnes, avait pour objectif de concevoir et mettre en place un système décisionnel permettant au groupe CHU d'exploiter ses données médicales afin de faciliter le pilotage de son activité. J'ai participé à l'ensemble du projet, avec une implication plus importante sur la création des jobs ETL et la réalisation des tableaux de bord Power BI.<br><br>Le projet a débuté par une phase d'analyse des besoins métier et d'étude des différentes sources de données mises à disposition. Nous avons ensuite conçu l'architecture du Data Warehouse et réalisé la modélisation des données en définissant les différentes tables de dimensions et de faits nécessaires au système décisionnel.<br><br>Nous avons développé les processus d'alimentation des données à l'aide de Talend. Ces jobs permettaient de collecter les données provenant de plusieurs formats et systèmes, de les nettoyer, de les transformer et de les intégrer dans l'entrepôt de données. J'ai particulièrement travaillé sur cette partie en participant à la création des différents flux ETL et à leur validation.<br><br>Nous avons également réalisé plusieurs requêtes SQL complexes afin de répondre aux besoins d'analyse du CHU, notamment concernant les consultations, les hospitalisations, les décès ou encore les indicateurs de satisfaction des patients.<br><br>Une fois les données intégrées, nous avons développé un tableau de bord interactif sous Power BI. J'ai participé à la conception de cette partie en réalisant plusieurs visualisations, mesures DAX et indicateurs permettant de restituer les données sous forme de graphiques et de cartes interactives afin de faciliter l'analyse et la prise de décision.<br><br>Enfin, nous avons étudié les performances du système en mettant en œuvre des mécanismes d'optimisation à l'aide de Hadoop et Hive, notamment grâce au partitionnement et au bucketing des données. Ce projet m'a permis d'acquérir des compétences en Big Data, ETL, modélisation décisionnelle, SQL, Power BI et travail collaboratif sur un projet d'envergure.",
+      "tags": ["Talend", "SQL", "Power BI", "Hadoop", "Hive"]
+    },
+    {
+      "title": "Système de gestion des sources radioactives (ASNR/CEA Saclay)",
+      "date": "2025",
+      "subtitle": "Application de gestion",
+      "description": "Dans le cadre de mon stage à l'Autorité de sûreté nucléaire et de radioprotection (ASNR), sur le site du CEA de Saclay, j'ai participé au développement d'un système informatique destiné à faciliter la gestion, le suivi et la traçabilité des sources radioactives détenues par l'organisme.<br><br>J'ai tout d'abord pris part au recueil et à l'analyse des besoins des utilisateurs afin de comprendre les contraintes liées au suivi des sources radioactives et aux processus déjà en place. J'ai ensuite conçu et développé une application permettant de centraliser les informations nécessaires à leur gestion et de simplifier certaines tâches réalisées quotidiennement.<br><br>J'ai travaillé de manière relativement autonome au sein d'une équipe de chercheurs, ce qui m'a permis de participer à toutes les étapes du projet : conception, développement, tests et déploiement de l'application. J'ai également été amené à corriger et améliorer certaines fonctionnalités au fur et à mesure des retours des utilisateurs.<br><br>Le projet reposait principalement sur Python et utilisait plusieurs technologies telles que SQLite3 pour le stockage des données, wxWidgets pour l'interface graphique, Git pour le versionnement et Visual Studio Code comme environnement de développement. Même si le dépôt GitHub associé n'est pas parfaitement représentatif du produit final, celui-ci m'a permis de découvrir et d'approfondir l'utilisation de ces technologies dans un contexte professionnel.<br><br>Enfin, j'ai rédigé un guide utilisateur afin d'accompagner la prise en main de l'application et j'ai assuré plusieurs formations auprès des utilisateurs. Cette expérience m'a permis de développer mon autonomie, ma capacité d'adaptation ainsi que ma compréhension du cycle complet de développement d'une application métier dans un environnement scientifique et réglementaire exigeant.",
+      "tags": ["C++", "SQLite3", "wxWidgets", "Git"]
+    },
+    {
+      "title": "Audit de cybersécurité chez MAGNETIS",
+      "date": "2026",
+      "subtitle": "Audit applicatif SaaS",
+      "description": "Dans le cadre de mon stage chez FINESIME-MAGNETIS, j'ai participé à un projet d'audit applicatif portant sur la plateforme SaaS développée par l'entreprise. Mon objectif était d'identifier les vulnérabilités potentielles et de contribuer au renforcement de la sécurité des applications et des processus internes.<br><br>J'ai commencé par me familiariser avec les principes de la cybersécurité et les principales vulnérabilités décrites dans l'OWASP Top 10. J'ai ensuite étudié l'architecture de la plateforme afin de comprendre son fonctionnement et d'identifier les éléments nécessitant une attention particulière.<br><br>J'ai réalisé différents tests de sécurité à l'aide d'outils tels qu'OWASP ZAP, FoxyProxy et XAMPP. J'ai appris à intercepter et analyser les échanges HTTP, à détecter certaines failles applicatives et à évaluer les risques associés. J'ai également utilisé l'environnement d'entraînement Mutillidae II afin de mieux comprendre les mécanismes d'exploitation des vulnérabilités web dans un cadre sécurisé.<br><br>Au cours du projet, j'ai participé à l'analyse des risques et à la formalisation des résultats obtenus. J'ai rédigé plusieurs rapports permettant de documenter les vulnérabilités identifiées et les recommandations associées afin d'améliorer la posture de sécurité de l'entreprise.<br><br>J'ai réalisé différents tests de sécurité à l'aide d'outils tels qu'OWASP ZAP, FoxyProxy et XAMPP. J'ai appris à intercepter et analyser les échanges HTTP, à détecter certaines failles applicatives et à évaluer les risques associés. J'ai également utilisé l'environnement d'entraînement Mutillidae II afin de mieux comprendre les mécanismes d'exploitation des vulnérabilités web dans un cadre sécurisé.<br><br>Au cours du projet, j'ai participé à l'analyse des risques et à la formalisation des résultats obtenus. J'ai rédigé plusieurs rapports permettant de documenter les vulnérabilités identifiées et les recommandations associées afin d'améliorer la posture de sécurité de l'entreprise.<br><br>J'ai également contribué à l'optimisation et à l'automatisation de certains processus internes en utilisant notamment Google Workflow et différentes solutions logicielles. Cette expérience m'a permis de travailler de manière autonome au sein de l'équipe technique tout en échangeant régulièrement avec les différents intervenants du projet.<br><br>Ce stage m'a permis de découvrir concrètement le domaine de la cybersécurité applicative, d'acquérir une première expérience en audit de sécurité et de développer des compétences en analyse des risques, en tests d'intrusion et en utilisation d'outils spécialisés. Il a également confirmé mon intérêt pour la cybersécurité, domaine dans lequel je souhaite poursuivre ma spécialisation.",
+      "tags": ["OWASP", "ZAP", "Sécurité web"]
+    },
+    {
+      "title": "Jeu Vidéo Space Shooter",
+      "date": "2026",
+      "subtitle": "Développement d'un jeu vidéo en C#",
+      "description": "Je développe actuellement, avec un ami, un jeu vidéo de type Space Shooter inspiré des jeux d'arcade et des roguelites. Ce projet est encore en cours de développement et a pour objectif de me permettre d'approfondir mes connaissances en programmation orientée objet et en développement de jeux vidéo.<br><br>Le jeu est développé en C# à l'aide du moteur Unity. Je participe à la conception des différentes mécaniques de jeu ainsi qu'à leur implémentation. À terme, le projet intégrera différents systèmes tels que les déplacements du vaisseau, les tirs, les ennemis, les vagues d'attaque, les améliorations et divers éléments de progression propres au genre roguelite.",
+      "tags": ["C#", "Unity", "Jeu vidéo"]
     }
   ],
 
   "experience": [
     {
-      "title": "Stage cybersécurité",
-      "date": "2025",
+      "title": "Formation en école d'ingénieur au CESI – Spécialité Informatique",
+      "date": "DE 2023 À 2028",
+      "subtitle": "Classe préparatoire intégrée - Cycle ingénieur informatique",
+      "description": "Je suis actuellement en deuxième année de formation en cycle ingénieur informatique au CESI.<br><br>J'ai auparavant effectué, au sein de cette même école, deux années de classe préparatoire intégrée, qui introduisent les bases des sciences de l'ingénieur et préparent au choix d'une spécialité.<br><br>Ma formation couvre actuellement le développement logiciel, les bases de données, l'intelligence artificielle, la cybersécurité, les systèmes et réseaux ainsi que la gestion de projets.<br><br>Je souhaite par la suite me spécialiser dans le domaine de la cybersécurité afin de contribuer à la protection des systèmes d'information et à la sécurisation des infrastructures numériques."
+    },
+    {
+      "title": "Stage en Cybersécurité chez FINESIME-MAGNETIS",
+      "date": "DE FEVRIER A AVRIL 2026",
       "subtitle": "Audit applicatif SaaS",
-      "description": "Analyse de sécurité d’une plateforme web, tests OWASP, utilisation de ZAP et rédaction d’un rapport de risques.",
-      "tags": ["OWASP", "ZAP", "Sécurité web"]
+      "description": "J’ai réalisé un audit applicatif de la plateforme SaaS de Magnetis afin d’identifier et analyser des vulnérabilités de sécurité.<br><br>Cette mission a couvert la prise en main des outils de test (OWASP ZAP), l’analyse des risques, la formalisation des résultats et la contribution à la structuration de la posture cybersécurité de l’entreprise. J’ai travaillé de manière autonome au sein de l’équipe technique et participé à l’optimisation et à l’automatisation de certains processus internes."
+    },
+    {
+      "title": "Stage à l’ASNR, sur le site CEA ",
+      "date": "DE AVRIL A JUILLET 2025",
+      "subtitle": "Développement d’un système de gestion des sources radioactives",
+      "description": "Dans le cadre de la gestion des sources radioactives, j’ai développé un système intégré qui facilite le suivi, la traçabilité et la gestion des sources radioactives détenues par l'ASNR/SCA depuis le recueil et analyse des besoins, le développement, le test et déploiement du logiciel. J’ai réalisé ce logiciel en autonomie au sein d’une équipe de chercheurs. J’ai rédigé un guide utilisateur et effectuer des formations. "
+    },
+    {
+      "title": "Préparation Militaire Marine Nationale",
+      "date": "DE SEPTEMBRE 2022 À JUIN 2023 ",
+      "subtitle": "Développement d’un système de gestion des sources radioactives",
+      "description": "J'ai suivi une préparation militaire au centre de Houilles dans le but de découvrir le monde maritime et militaire, tout en développant mon sens de la discipline et de la cohésion d'équipe. Cette expérience, organisée à raison d'un samedi sur deux et complétée par un stage d'une semaine à Brest, m'a permis de me familiariser avec les valeurs, l'organisation et les missions de la Marine Nationale.<br><br>J'ai participé à différentes activités de formation et d'instruction qui m'ont permis de renforcer mon esprit d'équipe, ma rigueur et ma capacité d'adaptation.<br><br>J'ai également découvert l'environnement maritime ainsi que le fonctionnement des bâtiments et des unités de la Marine.<br><br>Cette expérience m'a permis d'acquérir une meilleure connaissance du monde militaire et de confirmer mon intérêt pour les métiers liés à la défense.<br><br>J'ai par ailleurs obtenu le permis fluvial au cours de cette préparation."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Développement logiciel",
+        "type": "skills-grid",
+        "skills": [
+        "C#",
+        "Python",
+        "C++",
+        "Java",
+        "Programmation orientée objet",
+        "Architecture MVVM",
+        "Design Patterns"
+        ]
+    },
+    {
+      "title": "Développement Web",
+        "type": "skills-grid",
+        "skills": [
+        "PHP",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "JSON"
+        ]
+    },
+    {
+      "title": "Bases de données",
+        "type": "skills-grid",
+        "skills": [
+        "MySQL",
+        "PostgreSQL",
+        "SQLite",
+        "NoSQL",
+        "Modélisation de bases de données"
+        ]
+    },
+    {
+      "title": "Data et Business Intelligence",
+        "type": "skills-grid",
+        "skills": [
+        "Talend",
+        "Power BI",
+        "Hadoop",
+        "Hive",
+        "ETL",
+        "DAX"
+        ]
+    },
+    {
+      "title": "Cybersécurité",
+        "type": "skills-grid",
+        "skills": [
+        "OWASP Top 10",
+        "OWASP ZAP",
+        "Analyse de risques",
+        "Audit applicatif",
+        "FoxyProxy"
+        ]
+    },
+    {
+      "title": "Outils et technologies",
+        "type": "skills-grid",
+        "skills": [
+        "Git / GitHub",
+        "Visual Studio",
+        "VS Code",
+        "Unity",
+        "Docker",
+        "XAMPP",
+        "Rasberry Pi"
+        ]
+    },
+    {
+      "title": "Gestion de projet et méthodes",
+        "type": "skills-grid",
+        "skills": [
+        "Travail en équipe",
+        "Autonomie",
+        "GitFlow",
+        "UML",
+        "Méthode Agile",
+        "Documentation technique",
+        "Formation utilisateur"
+        ]
+    }
+  ],
+  "contacts": [
+    {
+      "title": "Contactez-moi directement",
+      "type": "contact-form"
+    },
+    {
+      "title": "Réseaux sociaux",
+      "subtitle": " ",
+      "date": " ",
+      "description": "<a href='https://github.com/StarAIive' target='_blank'>GitHub</a><br><br><a href='https://www.linkedin.com/in/di%C3%A9go-oddoux-auber-455050327/' target='_blank'>LinkedIn</a>"
+ 
     }
   ]
 }

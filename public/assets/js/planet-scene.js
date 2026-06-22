@@ -8,8 +8,61 @@ const holoScreen = document.getElementById("holoScreen");
 const holoTitle = document.querySelector(".holo-panel h2");
 const holoText = document.querySelector(".holo-panel p");
 const holoPanel = document.querySelector(".holo-panel");
+const nextButton = document.getElementById("nextProject");
+const prevButton = document.getElementById("prevProject");
 
-function showBootMessage() {
+let currentSection = null;
+let currentItems = [];
+let currentItemIndex = 0;
+let portfolioData = null;
+
+function displayItem(item) {
+    holoTitle.textContent = item.title;
+    if (item.type === "skills-grid") {
+        holoText.innerHTML = `
+            <div class="skills-grid">
+                ${item.skills.map(skill => `
+                    <div class="skill-card">
+                        <span class="skill-dot"></span>
+                        <span>${skill}</span>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+        return;
+    }
+    if (item.type === "contact-form") {
+        holoText.innerHTML = `
+        <form class="contact-form">
+            <label>
+                Email
+                <input type="email" placeholder="Votre adresse email">
+            </label>
+
+            <label>
+                Sujet
+                <input type="text" placeholder="Objet du message">
+            </label>
+
+            <label>
+                Message
+                <textarea placeholder="Écrivez votre message..."></textarea>
+            </label>
+
+            <button type="submit">TRANSMETTRE</button>
+        </form>
+    `;
+        return;
+    }
+
+    holoText.innerHTML = `
+        <strong>${item.date}</strong><br>
+        ${item.subtitle}<br><br>
+        ${item.description}
+    `;
+}
+
+function showBootMessage(project) {
     holoPanel.classList.add("centered");
     holoTitle.classList.remove("glitch-text");
 
@@ -23,13 +76,11 @@ function showBootMessage() {
             holoTitle.classList.remove("glitch-text");
             holoPanel.classList.remove("centered");
 
-            holoTitle.textContent = "MESSAGE FROM EARTH";
-            holoText.innerHTML = "Ceci est une phrase de test.";
+            displayItem(project);
 
             holoTitle.classList.remove("fade-in-text");
             holoText.classList.remove("fade-in-text");
 
-            // Force le navigateur à réinitialiser l'animation
             void holoTitle.offsetWidth;
             void holoText.offsetWidth;
 
@@ -37,6 +88,42 @@ function showBootMessage() {
             holoText.classList.add("fade-in-text");
         }, 350);
     }, 1500);
+}
+
+function slideToItem(direction) {
+    if (!currentItems || currentItems.length === 0) return;
+
+    const outClass = direction === "next" ? "slide-out-left" : "slide-out-right";
+    const inClass = direction === "next" ? "slide-in-right" : "slide-in-left";
+
+    currentItemIndex += direction === "next" ? 1 : -1;
+
+        if (currentItemIndex >= currentItems.length) {
+            currentItemIndex = 0;
+        }
+
+        if (currentItemIndex < 0) {
+            currentItemIndex = currentItems.length - 1;
+        }
+
+    holoPanel.classList.remove(
+        "slide-in-right",
+        "slide-in-left",
+        "slide-out-left",
+        "slide-out-right"
+    );
+
+    holoPanel.classList.add(outClass);
+
+    setTimeout(() => {
+        displayItem(currentItems[currentItemIndex]);
+
+        holoPanel.classList.remove(outClass);
+
+        void holoPanel.offsetWidth;
+
+        holoPanel.classList.add(inClass);
+    }, 500);
 }
 
 scenePlanets.forEach((planet) => {
@@ -56,6 +143,7 @@ scenePlanets.forEach((planet) => {
 
         main.style.transform = "translateY(-100vh)";
         planetScene.style.opacity = "1";
+        planetScene.classList.add("visible");
 
         setTimeout(() => {
             if (isProjectPlanet) {
@@ -71,9 +159,36 @@ scenePlanets.forEach((planet) => {
 
         setTimeout(() => {
             holoScreen.classList.add("visible");
-            showBootMessage();
+
+            fetch("assets/data/portfolio-content.json")
+                .then(response => response.json())
+                .then(data => {
+                    portfolioData = data;
+
+                        currentSection = planet.dataset.sceneType;
+
+                        if (!currentSection) {
+                            console.warn("Aucune section JSON définie pour cette planète :", planet);
+                            return;
+                        }
+
+                        currentItems = portfolioData[currentSection] || [];
+                        currentItemIndex = 0;
+
+                        if (currentItems.length === 0) return;
+
+                        showBootMessage(currentItems[currentItemIndex]);
+                });
         }, 900);
     });
+});
+
+nextButton.addEventListener("click", () => {
+    slideToItem("next");
+});
+
+prevButton.addEventListener("click", () => {
+    slideToItem("prev");
 });
 
 miniStar.addEventListener("click", () => {
@@ -104,6 +219,8 @@ miniStar.addEventListener("click", () => {
 
     setTimeout(() => {
         planetScene.style.opacity = "0";
+        planetScene.classList.remove("visible");
+
         projectPlanet.classList.remove("active");
         scenePlanet.classList.remove("hidden");
 

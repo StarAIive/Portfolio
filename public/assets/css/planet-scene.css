@@ -11,6 +11,10 @@
     transition: opacity 1.5s ease;
 }
 
+.planet-scene.visible{
+    pointer-events: auto;
+}
+
 html[data-theme="light"] .planet-scene {
     background: #f5f7ff;
 }

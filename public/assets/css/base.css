@@ -32,3 +32,24 @@ button {
     object-fit: cover;
     border-radius: 50%;
 }
+
+.solar-system,
+.star,
+.planet,
+.mini-star,
+.scene-planet,
+.project-planet{
+    user-select: none;
+}
+
+.solar-system img,
+.star,
+.planet{
+    -webkit-user-drag: none;
+}
+
+.holo-screen:not(.visible),
+.planet-scene:not(.visible){
+    pointer-events: none;
+    user-select: none;
+}
