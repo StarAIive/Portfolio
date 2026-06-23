@@ -10,6 +10,9 @@ const holoText = document.querySelector(".holo-panel p");
 const holoPanel = document.querySelector(".holo-panel");
 const nextButton = document.getElementById("nextProject");
 const prevButton = document.getElementById("prevProject");
+const profileStar = document.getElementById("profileImage");
+const profileScreen = document.getElementById("profileScreen");
+const profileBackButton = document.getElementById("profileBackButton");
 
 let currentSection = null;
 let currentItems = [];
@@ -158,6 +161,7 @@ scenePlanets.forEach((planet) => {
         }, 1500);
 
         setTimeout(() => {
+            holoScreen.classList.remove("profile-mode");
             holoScreen.classList.add("visible");
 
             fetch("assets/data/portfolio-content.json")
@@ -207,6 +211,17 @@ miniStar.addEventListener("click", () => {
     setTimeout(() => {
         holoScreen.classList.remove("visible");
         holoScreen.classList.remove("closing");
+
+        holoPanel.classList.remove(
+            "slide-in-right",
+            "slide-in-left",
+            "slide-out-left",
+            "slide-out-right",
+            "centered"
+        );
+
+        holoText.innerHTML = "";
+        holoTitle.textContent = "";
     }, 900);
 
     miniStar.classList.remove("visible");
@@ -229,3 +244,90 @@ miniStar.addEventListener("click", () => {
         }
     }, 2200);
 });
+
+if (profileStar) {
+    profileStar.addEventListener("click", () => {
+        if (window.astroTooltip) {
+            window.astroTooltip.classList.remove("visible");
+        }
+
+        planets.forEach((planet) => {
+            planet.classList.add("profile-hidden");
+        });
+
+        fetch("assets/data/portfolio-content.json")
+            .then(response => response.json())
+            .then(data => {
+                holoTitle.textContent = data.profile.title;
+                holoText.innerHTML = data.profile.description;
+                
+                const ageElement = document.getElementById("age");
+
+                if (ageElement) {
+                    const birthDate = new Date(2005, 7, 27);
+                    const today = new Date();
+
+                    let age = today.getFullYear() - birthDate.getFullYear();
+
+                    if (
+                        today.getMonth() < birthDate.getMonth() ||
+                        (today.getMonth() === birthDate.getMonth() &&
+                        today.getDate() < birthDate.getDate())
+                    ) {
+                        age--;
+                    }
+
+                    ageElement.textContent = age;
+                }
+                            });
+
+        setTimeout(() => {
+            profileStar.classList.add("profile-zoom");
+        }, 500);
+
+        setTimeout(() => {
+            profileStar.removeAttribute("data-label");
+            holoScreen.classList.add("profile-mode");
+            holoScreen.classList.add("visible");
+        }, 1400);
+    });
+}
+
+if (profileBackButton) {
+    profileBackButton.addEventListener("click", () => {
+        holoScreen.classList.add("closing");
+
+        setTimeout(() => {
+            holoScreen.classList.remove("visible");
+            holoScreen.classList.remove("closing");
+            holoScreen.classList.remove("profile-mode");
+
+            holoPanel.classList.remove("centered");
+            holoText.innerHTML = "";
+            holoTitle.textContent = "";
+        }, 900);
+
+        setTimeout(() => {
+            profileStar.classList.remove("profile-zoom");
+            profileStar.setAttribute(
+                    "data-label",
+                    "Cliquer pour voir le profil"
+                );
+        }, 700);
+
+        setTimeout(() => {
+            planets.forEach((planet) => {
+                planet.classList.remove("profile-hidden");
+
+                planet.classList.remove("profile-ghost-in");
+                void planet.offsetWidth;
+                planet.classList.add("profile-ghost-in");
+
+                setTimeout(() => {
+                    planet.classList.remove("profile-ghost-in");
+                }, 900);
+                
+            });
+        }, 1600);
+    });
+}

@@ -81,7 +81,17 @@
         </header>
     <div id="planetScene" class="planet-scene">
         <img src="/assets/images/Milky_way.png" alt="" class="transition-space-bg">
-        <section class="holo-screen" id="holoScreen">
+        <img
+            id="scenePlanet"
+            src="/assets/images/planet_experience.png"
+            alt=""
+            class="scene-planet">
+        <div id="projectPlanet" class="project-planet">
+            <div class="project-layer project-layer-back"></div>
+            <div class="project-layer project-layer-front"></div>
+        </div>
+    </div>
+    <section class="holo-screen" id="holoScreen">
         
         <div class="holo-line"></div>
         <button id="prevProject" class="arrow left-arrow">
@@ -97,17 +107,11 @@
                 <p></p>
             </div>
         </div>
+    <button id="profileBackButton" class="profile-back-button" type="button">
+                Retourner voir la galaxie
+    </button>
+        
     </section>
-        <img
-            id="scenePlanet"
-            src="/assets/images/planet_experience.png"
-            alt=""
-            class="scene-planet">
-        <div id="projectPlanet" class="project-planet">
-            <div class="project-layer project-layer-back"></div>
-            <div class="project-layer project-layer-front"></div>
-        </div>
-    </div>
     <script src="/assets/js/theme.js"></script>
     <script src="/assets/js/background-toggle.js"></script>
     <script src="/assets/js/tooltip.js"></script>
