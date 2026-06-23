@@ -55,6 +55,13 @@
     flex-shrink:0;
 }
 
+.planet-scene:not(.visible) .skills-grid,
+.planet-scene:not(.visible) .skill-card,
+.planet-scene:not(.visible) .skill-card *{
+    pointer-events: none;
+    user-select: none;
+}
+
 @keyframes skillScan{
     0%{
         transform:translateX(-100%);

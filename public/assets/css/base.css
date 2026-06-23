@@ -49,7 +49,44 @@ button {
 }
 
 .holo-screen:not(.visible),
-.planet-scene:not(.visible){
-    pointer-events: none;
+.holo-screen:not(.visible) *,
+.planet-scene:not(.visible),
+.planet-scene:not(.visible) * {
+    pointer-events: none !important;
     user-select: none;
+}
+
+.planet.profile-hidden {
+    opacity: 0 !important;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0) !important;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.star.profile-zoom {
+    transform: translate(-50%, -50%) scale(2.4) !important;
+    transition: transform 1.2s ease, opacity 1s ease;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.profile-screen {
+    position: fixed;
+    z-index: 2500;
+}
+
+.planet.profile-ghost-in {
+    animation: planetGhostIn 0.9s ease forwards;
+}
+
+@keyframes planetGhostIn {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
 }

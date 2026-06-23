@@ -9,6 +9,7 @@
 
     z-index: 5;
     pointer-events: none;
+    user-select: none;
 
     opacity: 0;
 }
@@ -16,6 +17,7 @@
 .holo-screen.visible {
     opacity: 1;
     pointer-events: auto;
+    user-select: text;
 }
 
 .holo-line {
@@ -190,6 +192,54 @@
 
 .slide-in-left{
     animation: slideInLeft 0.5s forwards;
+}
+
+.profile-back-button {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 25px);
+    transform: translateX(-50%);
+
+    margin: 0;
+    padding: 10px 22px;
+
+    color: #d8fbff;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    background: rgba(0, 35, 55, 0.75);
+    border: 1px solid #7df9ff;
+    box-shadow:
+        0 0 10px rgba(125, 249, 255, 0.9),
+        inset 0 0 14px rgba(125, 249, 255, 0.25);
+
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.holo-screen.profile-mode .profile-back-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.profile-back-button:hover {
+    transform: translateX(-50%) scale(1.08);
+    box-shadow:
+        0 0 18px rgba(125, 249, 255, 1),
+        inset 0 0 20px rgba(125, 249, 255, 0.35);
+}
+
+.holo-screen.profile-mode .arrow {
+    opacity: 0;
+    pointer-events: none;
 }
 
 @keyframes slideOutLeft{

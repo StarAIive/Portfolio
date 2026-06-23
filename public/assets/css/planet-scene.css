@@ -160,3 +160,12 @@ html[data-theme="light"] .transition-space-bg {
     opacity: 0;
     pointer-events: none;
 }
+
+.planet-scene:not(.visible){
+    pointer-events: none;
+}
+
+.planet-scene:not(.visible) *{
+    pointer-events: none;
+    user-select: none;
+}
