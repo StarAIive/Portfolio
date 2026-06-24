@@ -1,0 +1,104 @@
+.topbar {
+    pointer-events: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 30px;
+
+    background: rgba(0, 0, 0, 0.4);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 1000;
+}
+
+.brand h1 {
+    margin: 0;
+    color: white;
+    font-size: 2rem;
+}
+
+.brand p {
+    margin: 0;
+    color: white;
+    opacity: 0.8;
+}
+
+.controls {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    position: relative;
+    right: 40px;
+    z-index: 2000;
+}
+
+.switch-button {
+    width: 88px;
+    height: 46px;
+    padding: 4px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(245, 245, 245, 0.9);
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 0 8px rgba(0, 0, 0, 0.25),
+        0 2px 8px rgba(0, 0, 0, 0.25);
+
+    transition: background 0.3s ease;
+}
+
+.switch-button img {
+    position: absolute;
+    top: 50%;
+    left: 23px;
+
+    width: 26px;
+    height: 26px;
+
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    pointer-events: none;
+
+    transition: left 0.3s ease;
+}
+
+.switch-button::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: white;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.3s ease;
+}
+
+.switch-button.active {
+    background: rgba(35, 35, 42, 0.95);
+}
+
+.switch-button.active::before {
+    transform: translateX(42px);
+}
+
+.switch-button.active img {
+    left: 65px;
+}

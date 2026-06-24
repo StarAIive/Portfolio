@@ -1,0 +1,171 @@
+.planet-scene {
+    position: fixed;
+    inset: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 1.5s ease;
+}
+
+.planet-scene.visible{
+    pointer-events: auto;
+}
+
+html[data-theme="light"] .planet-scene {
+    background: #f5f7ff;
+}
+
+html[data-theme="dark"] .planet-scene {
+    background: #000;
+}
+
+.transition-space-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 250vw;
+    height: 250vh;
+
+    object-fit: cover;
+
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: slowSpaceRotation 200s linear infinite;
+
+    z-index: 1;
+
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+html[data-theme="light"] .transition-space-bg {
+    filter: invert(1);
+}
+
+.scene-planet {
+    position: relative;
+    z-index: 2;
+    width: 1200px;
+    height: auto;
+    transform: translateY(100%);
+    transition: transform 1.5s ease;
+}
+
+.mini-star {
+    position: fixed;
+    top: 95px;
+    right: -120px;
+
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+
+    z-index: 3000;
+    opacity: 0;
+
+    cursor: pointer;
+
+    transition:
+        right 1s ease,
+        opacity 0.6s ease,
+        transform 0.25s ease;
+}
+
+.mini-star.visible {
+    right: 35px;
+    opacity: 1;
+}
+
+.mini-star:hover {
+    transform: scale(1.08);
+}
+
+@keyframes slowSpaceRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.project-planet {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 40vh;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(100%);
+    transition: opacity 0.8s ease, transform 1.2s ease;
+    z-index: 3;
+}
+
+.project-planet.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-layer {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: auto 100%;
+}
+
+.project-layer-back {
+    top: 15%;
+    height: 92%;
+    background-image: url("/assets/images/planet_projet_arriere.png");
+    animation: project-scroll-back 55s linear infinite;
+    opacity: 1;
+}
+
+.project-layer-front {
+    top: 50%;
+    height: 92%;
+    background-image: url("/assets/images/planet_projet_avant.png");
+    animation: project-scroll-front 32s linear infinite;
+}
+
+@keyframes project-scroll-back {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes project-scroll-front {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.scene-planet.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.planet-scene:not(.visible){
+    pointer-events: none;
+}
+
+.planet-scene:not(.visible) *{
+    pointer-events: none;
+    user-select: none;
+}
