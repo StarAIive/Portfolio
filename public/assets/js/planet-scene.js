@@ -131,6 +131,8 @@ function slideToItem(direction) {
 
 scenePlanets.forEach((planet) => {
     planet.addEventListener("click", () => {
+        document.querySelector(".star-current-label")?.classList.add("hidden");
+
         const isProjectPlanet = planet.dataset.sceneType === "projects";
 
         holoScreen.classList.remove("closing");
@@ -235,6 +237,7 @@ miniStar.addEventListener("click", () => {
     setTimeout(() => {
         planetScene.style.opacity = "0";
         planetScene.classList.remove("visible");
+        document.querySelector(".star-current-label")?.classList.remove("hidden");
 
         projectPlanet.classList.remove("active");
         scenePlanet.classList.remove("hidden");
@@ -250,6 +253,8 @@ if (profileStar) {
         if (window.astroTooltip) {
             window.astroTooltip.classList.remove("visible");
         }
+
+        document.querySelector(".star-current-label")?.classList.add("hidden");
 
         planets.forEach((planet) => {
             planet.classList.add("profile-hidden");
@@ -286,7 +291,6 @@ if (profileStar) {
         }, 500);
 
         setTimeout(() => {
-            profileStar.removeAttribute("data-label");
             holoScreen.classList.add("profile-mode");
             holoScreen.classList.add("visible");
         }, 1400);
@@ -309,6 +313,7 @@ if (profileBackButton) {
 
         setTimeout(() => {
             profileStar.classList.remove("profile-zoom");
+            document.querySelector(".star-current-label")?.classList.remove("hidden");
             profileStar.setAttribute(
                     "data-label",
                     "Cliquer pour voir le profil"
