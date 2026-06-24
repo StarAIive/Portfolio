@@ -27,8 +27,10 @@
     transition: transform 0.25s ease;
 }
 
-.star:hover {
-    transform: translate(-50%, -50%) scale(1.08);
+@media (hover: hover) {
+    .star:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+    }
 }
 
 .planet {
@@ -69,4 +71,66 @@
             scale(1);
         z-index: 20;
     }
+}
+
+.planet-current-label {
+    position: absolute;
+    transform: translate(-50%, 0);
+
+    color: #d8fbff;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px #7df9ff,
+        0 0 18px #7df9ff;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 30;
+
+    transition: opacity 0.25s ease;
+}
+
+.planet-current-label.visible {
+    opacity: 1;
+}
+
+.star-current-label {
+    position: absolute;
+    left: 50%;
+    top: calc(-20%);
+    transform: translateX(-50%);
+
+    color: #d8fbff;
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 8px #7df9ff,
+        0 0 18px #7df9ff;
+
+    opacity: 1;
+    pointer-events: none;
+    z-index: 30;
+
+    transition: opacity 0.3s ease;
+}
+
+.star-current-label.hidden {
+    opacity: 0;
+}
+
+html[data-theme="light"] .planet-current-label,
+html[data-theme="light"] .star-current-label {
+    color: #000;
+
+    text-shadow:
+        0 0 8px #000,
+        0 0 18px #000;
 }

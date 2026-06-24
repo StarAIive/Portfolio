@@ -1,0 +1,106 @@
+@media (max-width: 768px) {
+
+    .solar-system {
+        width: 340px;
+        height: 240px;
+
+        position: absolute;
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+        margin: 0;
+        touch-action: pan-y;
+    }
+
+    .star {
+        width: 300px !important;
+        height: 300px !important;
+    }
+
+    .planet {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .star {
+        width: 170px !important;
+        height: 170px !important;
+    }
+
+    .planet {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (max-width: 768px) {
+    .holo-screen {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        width: 82vw;
+        max-width: 360px;
+        height: 230px;
+    }
+}
+
+@media (max-width: 480px) {
+    .holo-screen {
+        width: 84vw;
+        max-width: 340px;
+        height: 220px;
+    }
+
+    .holo-panel {
+        padding: 18px;
+    }
+
+    .holo-panel h2 {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .holo-panel p {
+        font-size: 0.68rem;
+        line-height: 1.55;
+    }
+}
+
+@media (max-width: 480px) {
+    .holo-screen .arrow {
+        position: fixed;
+        top: calc(50% + 135px);
+        z-index: 4000;
+    }
+
+    #prevProject {
+        left: calc(50% - 55px);
+    }
+
+    #nextProject {
+        right: calc(50% - 55px);
+    }
+}
+
+@media (max-width: 480px) {
+    .star-current-label {
+        font-size: 0.62rem;
+        letter-spacing: 1.5px;
+        top: -12%;
+        max-width: 92vw;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    .planet-current-label {
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+    }
+}
