@@ -35,28 +35,57 @@ function displayItem(item) {
         return;
     }
     if (item.type === "contact-form") {
-        holoText.innerHTML = `
-        <form class="contact-form">
+    holoText.innerHTML = `
+        <form class="contact-form" id="contact-form">
+
+            <input
+                type="hidden"
+                name="access_key"
+                value="62851273-0e73-43de-8177-75a7f6e504f7"
+            >
+
             <label>
                 Email
-                <input type="email" placeholder="Votre adresse email">
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Votre adresse email"
+                    required
+                >
             </label>
 
             <label>
                 Sujet
-                <input type="text" placeholder="Objet du message">
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Objet du message"
+                    required
+                >
             </label>
 
             <label>
                 Message
-                <textarea placeholder="Écrivez votre message..."></textarea>
+                <textarea
+                    name="message"
+                    placeholder="Écrivez votre message..."
+                    required
+                ></textarea>
             </label>
 
-            <button type="submit">TRANSMETTRE</button>
+            <button type="submit">
+                TRANSMETTRE
+            </button>
+
+            <p id="contact-status"></p>
+
         </form>
     `;
-        return;
-    }
+
+    initContactForm();
+
+    return;
+}
 
     holoText.innerHTML = `
         <strong>${item.date}</strong><br>

@@ -100,3 +100,13 @@
         0 0 14px #ffffff,
         0 0 35px #7fffff;
 }
+
+#contact-status{
+    margin-top:12px;
+    text-align:center;
+    color:#7fffff;
+    font-size:14px;
+    text-shadow:
+        0 0 6px #7fffff,
+        0 0 12px rgba(127,255,255,0.6);
+}
