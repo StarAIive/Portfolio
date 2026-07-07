@@ -1,4 +1,4 @@
-titleElement.textContent = data.bootMessage.title;
+/*titleElement.textContent = data.bootMessage.title;
 
 contentElement.innerHTML =
     data.bootMessage.lines.join("<br>");
@@ -12,4 +12,4 @@ setTimeout(() => {
         ${currentItem.description}
     `;
 
-}, 2500);
+}, 2500);*/

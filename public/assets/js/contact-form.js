@@ -24,7 +24,7 @@ function initContactForm() {
             const result = await response.json();
 
             if (result.success) {
-                status.textContent = "✓ Message transmis avec succès.";
+                status.textContent = "Message transmis avec succès.";
                 form.reset();
             } else {
                 status.textContent = "Erreur lors de l'envoi du message.";

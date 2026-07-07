@@ -13,6 +13,7 @@ const prevButton = document.getElementById("prevProject");
 const profileStar = document.getElementById("profileImage");
 const profileScreen = document.getElementById("profileScreen");
 const profileBackButton = document.getElementById("profileBackButton");
+const miniStarLabel = document.getElementById("miniStarLabel");
 
 let currentSection = null;
 let currentItems = [];
@@ -189,6 +190,7 @@ scenePlanets.forEach((planet) => {
 
         setTimeout(() => {
             miniStar.classList.add("visible");
+            miniStarLabel.classList.add("visible");
         }, 1500);
 
         setTimeout(() => {
@@ -256,6 +258,7 @@ miniStar.addEventListener("click", () => {
     }, 900);
 
     miniStar.classList.remove("visible");
+    miniStarLabel.classList.remove("visible");
 
     setTimeout(() => {
         scenePlanet.style.transform = "translateY(100%)";
