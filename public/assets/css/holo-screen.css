@@ -242,7 +242,6 @@
     pointer-events: none;
 }
 
-/* Thème clair : screen bleu conservé, mais éléments noirs */
 html[data-theme="light"] .holo-panel {
     border-color: rgba(0, 0, 0, 0.9);
 

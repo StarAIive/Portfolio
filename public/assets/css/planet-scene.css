@@ -85,6 +85,36 @@ html[data-theme="light"] .transition-space-bg {
     transform: scale(1.08);
 }
 
+.mini-star-label {
+    position: fixed;
+    top: 178px;
+    right: -120px;
+
+    width: 80px;
+
+    text-align: center;
+    font-size: 0.9rem;
+    color: #7df9ff;
+    font-family: inherit;
+
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 3001;
+    transition:
+        right 1s ease,
+        opacity 0.6s ease;
+}
+
+.mini-star-label.visible {
+    right: 35px;
+    opacity: 1;
+}
+
+html[data-theme="light"] .mini-star-label {
+    color: #000;
+}
+
 @keyframes slowSpaceRotation {
     from {
         transform: translate(-50%, -50%) rotate(0deg);

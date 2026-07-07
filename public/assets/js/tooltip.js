@@ -4,7 +4,7 @@ document.body.appendChild(tooltip);
 
 window.astroTooltip = tooltip;
 
-document.querySelectorAll(".star, .planet, .mini-star").forEach((astro) => {
+document.querySelectorAll(".star, .planet, .mini-star, .cv-download").forEach((astro) => {
     astro.addEventListener("mouseenter", () => {
         tooltip.textContent = astro.dataset.label;
         tooltip.classList.add("visible");
